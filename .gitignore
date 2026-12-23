@@ -1,0 +1,10 @@
+*.exe
+!EverQuestAcademy.exe
+*.eqa
+*.zip
+*.db
+*.sqlite*
+*.log
+.env*
+profiles/
+backups/

@@ -1,0 +1,34 @@
+body{background:linear-gradient(#10284c75,#09193ec9),url(village.png) center/cover fixed;color:#162e52;min-height:100vh}
+header{background:linear-gradient(#153866,#0c1f46);border-bottom:3px solid #f4bc54;color:#fff3cf;gap:9px;padding:9px 3%}
+header button,.place span,.mascot span{background:linear-gradient(#24508c,#091f47);color:#ffedbb;border:2px solid #ffc965;box-shadow:0 3px 0 #67391d,0 5px 8px #07122866}
+header .gold{color:#10264c}.testing header{border-bottom:6px solid orange}
+.hero,.box,.profile,.quest{background:linear-gradient(120deg,#fffdf4,#ffedc2);border:4px solid #edb358;box-shadow:0 6px 0 #704020,0 12px 25px #03153544}
+.hero{justify-content:space-between;min-height:270px}.hero img{width:32%;max-height:300px;object-fit:contain}.hero section{max-width:65%}
+.box{overflow-wrap:anywhere}.profile img,.friend img{height:130px;max-width:100%;object-fit:contain}.profile{display:flex;align-items:center;justify-content:space-evenly;flex-wrap:wrap;padding:12px}.tile{border:3px solid #ffde99;box-shadow:0 5px #996236}.tile:hover,.profile:hover{outline:3px solid white}
+.world main{padding:0;max-width:none;display:grid;place-items:center;min-height:calc(100vh - 70px)}
+.village{width:min(100%,calc((100vh - 70px)*1.7778));aspect-ratio:1672/941;position:relative;background:url(village.png) center/cover;container-type:inline-size;box-shadow:0 0 50px #071435}
+.place,.mascot{position:absolute;background:transparent;box-shadow:none;padding:0;display:flex;align-items:center;justify-content:end;flex-direction:column}
+.place span,.mascot span{padding:.48em 1.2em;font:bold 2.05cqw Georgia;border-radius:50px;white-space:nowrap;text-shadow:0 2px #071227}
+.place:hover span,.mascot:hover span{background:#106865;box-shadow:0 0 20px #fff49d}
+.tower{left:6%;top:8%;width:24%;height:35%}.lib{left:33%;width:36%;top:10%;height:47%}.jp{right:2%;width:22%;top:20%;height:31%}.abc{left:3%;top:50%;width:24%;height:34%}
+.mascot{bottom:2%;height:40%;width:25%;left:37%}.mascot img{height:82%;filter:drop-shadow(0 5px 4px #45270d77)}.mascot span{font:700 1.35cqw "Segoe UI"}
+.quest{position:absolute;right:2%;bottom:4%;border-radius:2cqw;padding:1.4cqw;text-align:center;font-size:1.65cqw;width:25%;overflow-wrap:anywhere}.quest button{font-size:inherit;padding:.45em 1.2em;margin-top:7px}.quest strong{font:bold 2.2cqw Georgia}.unicorn .quest,.unicorn .hero{background:linear-gradient(120deg,#fff7ec,#f8d3ff)}.spark .quest,.spark .hero{background:linear-gradient(120deg,#fffdea,#c7efff)}
+.coach{height:85px}.story{white-space:pre-line;text-align:left;font-size:clamp(23px,2.2vw,30px);line-height:1.5}.story:only-child{text-align:center}.hint{background:#fffaf1}.choice{border:2px solid #d19d51}.badge{color:#183561}
+@media(max-width:850px){.village{width:100%}.brand{font-size:19px;width:auto}header button{padding:5px 9px}.hero{padding:16px}.hero img{width:30%}.world main{min-height:0}.place span{font-size:2.6cqw}.quest{font-size:2cqw}.mascot span{font-size:1.8cqw}}
+.world{background:radial-gradient(ellipse,#285387,#071633)}.world main{align-content:center}.village{width:min(100%,calc((100vh - 70px)*1.91));aspect-ratio:1.7778;background-size:100% 100%;max-height:calc(100vh - 70px)}.world .village{border-block:2px solid #b58b45}.brand{letter-spacing:0}.friend{background:#fff4d2}.testing .brand{font-size:18px}.testing header{gap:5px}.testing header button{padding:8px}.story{max-width:860px}.box:has(.story) .big{font-size:45px}.box:has(.story) .row{position:sticky;bottom:0;background:#fff3d2;padding:10px;border-radius:16px}
+
+.kanjilist{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:9px;margin:18px 0}.kanjilist button{font-size:28px;padding:10px}.known{background:#acf2c9}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:24px}
+.paper{position:relative;max-width:390px;aspect-ratio:1;background:linear-gradient(90deg,transparent 49.8%,#e1dacf 50%,transparent 50.2%),linear-gradient(transparent 49.8%,#e1dacf 50%,transparent 50.2%),white;border:3px solid #ebc694;border-radius:20px;margin-bottom:15px}
+.paper svg,.paper canvas{position:absolute;width:100%;height:100%;inset:0;touch-action:none}.paper path{stroke:#ddd;stroke-width:4;stroke-linecap:round;fill:none}
+.quiz button{font-size:24px;background:#e6f2fa}.lesson{font-size:35px}
+textarea{width:100%;font:inherit;padding:15px;border-radius:15px}
+.reader .row{position:static!important;padding:5px!important;gap:9px}.reader .playback button,.reader select{font-size:16px;padding:9px 13px}.reader details{margin:9px}.reader .word,.reader .readOne{font:inherit;display:inline;padding:0;background:transparent;box-shadow:none;border-radius:4px;transform:none}.reader .readOne{font-size:16px;padding:0 5px}.reader .word:hover,.reader .word.spoken{background:#ffd36d}.speaking{background:#fff6ac}.reader #wordPopup{position:sticky;top:10px;z-index:2;background:#123462;color:white;padding:10px;border-radius:16px}.reader #wordPopup button{color:#123462;padding:6px 10px}
+.reader .row.playback{position:sticky!important;top:0;z-index:1}.reader .row.pages{position:sticky!important;bottom:0}
+@media(max-width:740px){.split{grid-template-columns:1fr}}
+
+
+.road{display:grid;gap:12px;margin-top:20px}.road section,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 20px;background:#ffffffbd;border-radius:16px;border-left:7px solid #b6b8c4}.road .ready{border-color:#da8a1e}.road .complete{border-color:#11856f;background:#dcf6e8}.road h3{margin:5px 0}.lines{white-space:pre-line;font-size:21px;line-height:1.8}.lesson{max-width:900px;margin:auto}.lesson h2{font-size:clamp(24px,3vw,38px);line-height:1.3}.lesson #forward{margin-bottom:20px}.lesson .quiz button{overflow-wrap:anywhere}.line strong{flex:1}.line label{margin:4px}.quest button{margin:5px 2px;font-size:1.3cqw}header .gold{color:#102343}.hero .row button{font-size:16px;padding:10px 13px}.hero{height:auto}.hero section{width:66%}.testing header{gap:4px}header{gap:7px}
+@media print{header,button,.hero{display:none!important}body,.box,.hint{background:white!important;box-shadow:none;border:0}section{break-inside:avoid}}
+
+.lab{margin:15px auto 0;padding:15px;text-align:center;background:#e3f3e8;border-radius:15px}.lab label{margin:0}.lab .row{justify-content:center}.lab input{vertical-align:middle;accent-color:#14746c;padding:0}.lab .dots i{width:14px}.lesson .quiz button{min-height:72px}

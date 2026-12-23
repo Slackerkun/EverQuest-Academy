@@ -1,0 +1,68 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict')
+;(async()=>{
+let browser=await chromium.launch({channel:'msedge',headless:true}),t=await browser.newPage({viewport:{width:1200,height:820}})
+try{
+let errors=[],run=s=>t.evaluate(s),click=s=>t.locator(s).first().click()
+t.on('pageerror',e=>{console.log(e);errors.push(e)})
+t.setDefaultTimeout(3000)
+await t.goto(require('url').pathToFileURL(process.cwd()+'/index.html').href)
+await run("voice=false;create();document.getElementById('who').value='Explorer';join()")
+console.log(await run(`courses.map(c=>[c.name,c.list.length,c.list.filter(l=>!l.exam).length])`))
+await run(`for(let l of allLessons){for(let q of pack(l,countFor(l))){
+if(!q.a||q.a==='undefined'||q.choices&&!q.choices.includes(q.a))throw Error(l.id+JSON.stringify(q))
+if(q.choices&&q.choices.length<2)throw Error('No choice '+l.id)
+if(l.c===0&&(!Number.isFinite(+q.a)||+q.a<0))throw Error(l.id)
+}}`)
+await click('.quest .gold');await click('.tile');await t.screenshot({path:'../path.png'})
+await click('.ready .primary');await click('main .primary')
+await run(`window.solve=(correct=true)=>{
+let s=lessonState,q=s.questions[s.i]
+if(q.choices)submitLesson(q.choices.findIndex(v=>(v===q.a)===correct))
+else{$('answer').value=correct?q.a:'wrong';submitLesson()}
+if(!s.busy)throw Error(q.prompt)
+advanceStage()
+}
+window.attempt=(id,miss=0,free=false)=>{
+ lesson(id,free);beginStage()
+ for(let i=0;lessonState&&i<100;i++){
+ if(lessonState.phase==='Ready')takeTest()
+ else solve(lessonState.phase!=='Test'||miss--<=0)
+ }
+ if(lessonState)throw Error('Did not finish '+id)
+}`)
+await run("solve();solve();solve();solve();takeTest();for(let i=0;i<10;i++)solve(i<7)")
+assert(await run("p.stars===0&&!openFor(p,byId['0-1'])&&p.results['0-0'].errors.length===3"))
+await run("lesson('0-0');beginStage()");assert.equal(await run("lessonState.phase"),'Review')
+await run("attempt('0-0',2)");assert(await run("p.stars===1&&p.coins===10&&p.tickets===2&&openFor(p,byId['0-1'])"))
+await run("attempt('0-0',1);attempt('0-0');attempt('0-0');attempt('0-0',5);attempt('0-17',0,true)")
+assert(await run("p.stars===3&&p.coins===30&&p.tickets===6&&p.energy===3&&p.results['0-0'].pass&&!p.results['0-17']"))
+await run("manage()");await click('button:has-text("Lesson controls")')
+await t.fill('#pin','4321');await t.fill('#repeat','4321');await click('.primary')
+await click('summary');await t.locator('[name=tasks][value="0-16"]').check();await click('#plan .primary')
+assert(await run("openFor(p,byId['0-16'])&&!passed(p,byId['0-16'])"))
+await run("lesson('0-16')");await t.screenshot({path:'../division.png'})
+await run("attempt('0-16');for(let c of courses.slice(1))attempt(c.list[0].id)")
+assert(await run("p.stars===33&&p.energy===33"))
+await run("p.unlock=['0-unit3','0-final'];attempt('0-unit3',3);attempt('0-final',4)")
+assert(await run("p.results['0-unit3'].pass&&!p.results['0-final'].pass"))
+await run("dashboard()");await t.screenshot({path:'../quests.png'})
+await run("tryDemo(0,0);attempt('0-1');profiles();enter(0)");assert(await run('p.stars===34'))
+await run("placement();for(let n=1;n<=16;n++)solve(n!==7)")
+assert(await run("p.placement===7&&p.stars===34"))
+await run("p.minutes=20;lesson('5-1')")
+assert(await t.getByText('Read before your test').isVisible())
+await run("p.reading[day()]=1199;reader(-1);$('timer').click()")
+await t.waitForTimeout(1150)
+await run("lesson('5-1')")
+assert(await run("lessonState.l.id==='5-1'&&p.stars===34"))
+await run("lesson('0-16');$('slider0').value=5;changeLab(9)")
+assert(await run("$('displayLab').innerText.includes('20')"))
+await run("tryDemo(1);lesson('0-0');beginStage()")
+await t.fill('#answer',await run('lessonState.questions[0].a'))
+await click('.lesson form button');await click('#forward button')
+assert.equal(await run('lessonState.i'),1)
+await t.reload();await click('.profile');assert(await run("p.stars===34&&p.paid['0-0']===3"))
+assert.equal(errors.length,0);console.log('0.4 reward and curriculum tests passed')
+}finally{await browser.close()}
+})()
+
